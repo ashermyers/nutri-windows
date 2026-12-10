@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="nutri.Views.ShellPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent">
+
+    <Page.KeyboardAccelerators>
+        <KeyboardAccelerator Key="K" Invoked="FocusSearch_Invoked" Modifiers="Control" />
+        <KeyboardAccelerator Key="N" Invoked="AddFood_Invoked" Modifiers="Control" />
+        <KeyboardAccelerator Key="Number1" Invoked="GoToday_Invoked" Modifiers="Control" />
+        <KeyboardAccelerator Key="Number2" Invoked="GoTrends_Invoked" Modifiers="Control" />
+        <KeyboardAccelerator Key="Number3" Invoked="GoGoals_Invoked" Modifiers="Control" />
+    </Page.KeyboardAccelerators>
+
+    <NavigationView
+        x:Name="Nav"
+        IsBackButtonVisible="Collapsed"
+        IsPaneToggleButtonVisible="False"
+        IsSettingsVisible="True"
+        OpenPaneLength="240"
+        PaneDisplayMode="Auto"
+        SelectionChanged="Nav_SelectionChanged">
+        <NavigationView.MenuItems>
+            <NavigationViewItem
+                x:Name="TodayItem"
+                Content="Today"
+                Tag="today"
+                ToolTipService.ToolTip="Today (Ctrl+1)">
+                <NavigationViewItem.Icon>
+                    <FontIcon Glyph="&#xE80F;" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+            <NavigationViewItem
+                Content="Trends"
+                Tag="trends"
+                ToolTipService.ToolTip="Trends (Ctrl+2)">
+                <NavigationViewItem.Icon>
+                    <FontIcon Glyph="&#xE9D2;" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+            <NavigationViewItem
+                Content="Goals"
+                Tag="goals"
+                ToolTipService.ToolTip="Goals (Ctrl+3)">
+                <NavigationViewItem.Icon>
+                    <FontIcon Glyph="&#xE7C1;" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+        </NavigationView.MenuItems>
+
+        <Frame x:Name="ContentFrame" />
+    </NavigationView>
+</Page>

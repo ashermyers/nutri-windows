@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Window
+    x:Class="nutri.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="nutri"
+    mc:Ignorable="d">
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid x:Name="RootGrid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TitleBar
+            x:Name="AppTitleBar"
+            Title="nutri"
+            PaneToggleRequested="AppTitleBar_PaneToggleRequested">
+            <TitleBar.IconSource>
+                <ImageIconSource ImageSource="ms-appx:///Assets/nutri-logo.png" />
+            </TitleBar.IconSource>
+            <TitleBar.Content>
+                <AutoSuggestBox
+                    x:Name="TitleSearch"
+                    MinWidth="320"
+                    MaxWidth="560"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Center"
+                    PlaceholderText="Search foods to log  (Ctrl+K)"
+                    QueryIcon="Find"
+                    QuerySubmitted="TitleSearch_QuerySubmitted"
+                    Visibility="Collapsed" />
+            </TitleBar.Content>
+            <TitleBar.RightHeader>
+                <Button
+                    x:Name="AccountButton"
+                    Margin="0,0,4,0"
+                    Padding="2"
+                    AutomationProperties.Name="Account"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    ToolTipService.ToolTip="Account"
+                    Visibility="Collapsed">
+                    <PersonPicture x:Name="AccountPicture" Width="28" Height="28" />
+                    <Button.Flyout>
+                        <Flyout Placement="BottomEdgeAlignedRight">
+                            <StackPanel MinWidth="260" Spacing="14">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <PersonPicture x:Name="FlyoutPicture" Width="48" Height="48" />
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock x:Name="FlyoutName" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                        <TextBlock x:Name="FlyoutEmail" Style="{StaticResource CaptionMutedStyle}" />
+                                        <TextBlock x:Name="FlyoutServer" Style="{StaticResource CaptionMutedStyle}" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <Button HorizontalAlignment="Stretch" AutomationProperties.Name="Sign out" Click="SignOut_Click">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <FontIcon FontSize="14" Glyph="&#xF3B1;" />
+                                        <TextBlock Text="Sign out" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </Flyout>
+                    </Button.Flyout>
+                </Button>
+            </TitleBar.RightHeader>
+        </TitleBar>
+
+        <Frame x:Name="RootFrame" Grid.Row="1" />
+
+        <InfoBar
+            x:Name="ErrorBar"
+            Grid.Row="1"
+            MaxWidth="640"
+            Margin="24"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Bottom"
+            Background="{ThemeResource SolidBackgroundFillColorTertiaryBrush}"
+            IsOpen="False"
+            Severity="Error" />
+
+        <InfoBar
+            x:Name="UpdateBar"
+            Grid.Row="1"
+            MaxWidth="640"
+            Margin="24"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Bottom"
+            Background="{ThemeResource SolidBackgroundFillColorTertiaryBrush}"
+            IsOpen="False"
+            Severity="Success"
+            Title="Update ready">
+            <InfoBar.ActionButton>
+                <Button Click="RestartToUpdate_Click" Content="Restart now" Style="{StaticResource AccentButtonStyle}" />
+            </InfoBar.ActionButton>
+        </InfoBar>
+    </Grid>
+</Window>

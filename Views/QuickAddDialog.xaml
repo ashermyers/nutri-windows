@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentDialog
+    x:Class="nutri.Views.QuickAddDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Quick add"
+    CloseButtonText="Cancel"
+    DefaultButton="Primary"
+    PrimaryButtonClick="Add_Click"
+    PrimaryButtonText="Add"
+    Style="{StaticResource DefaultContentDialogStyle}">
+
+    <StackPanel Width="440" Spacing="16">
+        <TextBlock
+            Style="{StaticResource MutedTextStyle}"
+            Text="Log calories and macros directly — for restaurant meals or anything not in a database. Leave a field empty if you don't know it."
+            TextWrapping="Wrap" />
+        <TextBox x:Name="NameBox" Header="What did you eat?" PlaceholderText="e.g. Burrito bowl" />
+        <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <ComboBox x:Name="MealBox" HorizontalAlignment="Stretch" Header="Meal" />
+            <ComboBox
+                x:Name="QualityBox"
+                Grid.Column="1"
+                HorizontalAlignment="Stretch"
+                Header="These values are"
+                SelectedIndex="0">
+                <x:String>Estimated</x:String>
+                <x:String>From a label</x:String>
+                <x:String>From a database</x:String>
+            </ComboBox>
+        </Grid>
+        <NumberBox
+            x:Name="KcalBox"
+            Header="Calories (kcal)"
+            Minimum="0"
+            PlaceholderText="Unknown"
+            SpinButtonPlacementMode="Hidden" />
+        <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <NumberBox
+                x:Name="ProteinBox"
+                Header="Protein (g)"
+                Minimum="0"
+                PlaceholderText="—"
+                SpinButtonPlacementMode="Hidden" />
+            <NumberBox
+                x:Name="CarbsBox"
+                Grid.Column="1"
+                Header="Carbs (g)"
+                Minimum="0"
+                PlaceholderText="—"
+                SpinButtonPlacementMode="Hidden" />
+            <NumberBox
+                x:Name="FatBox"
+                Grid.Column="2"
+                Header="Fat (g)"
+                Minimum="0"
+                PlaceholderText="—"
+                SpinButtonPlacementMode="Hidden" />
+        </Grid>
+        <InfoBar
+            x:Name="ErrorBar"
+            IsClosable="False"
+            IsOpen="False"
+            Severity="Error" />
+    </StackPanel>
+</ContentDialog>

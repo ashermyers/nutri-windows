@@ -1,0 +1,13 @@
+{
+  "profiles": {
+    "nutri": {
+      "commandName": "Project"
+    },
+    "nutri (local server)": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "NUTRI_SERVER": "http://localhost:3000"
+      }
+    }
+  }
+}

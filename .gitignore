@@ -1,0 +1,10 @@
+# Build output
+bin/
+obj/
+Releases/
+publish/
+*.user
+.vs/
+
+# The nutri web app is its own (private) repository
+nutri-web/

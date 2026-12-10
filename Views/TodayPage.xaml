@@ -1,0 +1,487 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="nutri.Views.TodayPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:nutri.Controls"
+    xmlns:local="using:nutri.Views"
+    Background="Transparent"
+    NavigationCacheMode="Required">
+
+    <Page.KeyboardAccelerators>
+        <KeyboardAccelerator Key="Left" Invoked="Prev_Invoked" Modifiers="Control" />
+        <KeyboardAccelerator Key="Right" Invoked="Next_Invoked" Modifiers="Control" />
+        <KeyboardAccelerator Key="T" Invoked="Today_Invoked" Modifiers="Control" />
+        <KeyboardAccelerator Key="F5" Invoked="Refresh_Invoked" />
+        <KeyboardAccelerator Key="N" Invoked="QuickAdd_Invoked" Modifiers="Control,Shift" />
+    </Page.KeyboardAccelerators>
+
+    <Page.Resources>
+        <DataTemplate x:Key="MacroTemplate" x:DataType="local:MacroVm">
+            <StackPanel Spacing="6">
+                <Grid>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Ellipse Width="8" Height="8" VerticalAlignment="Center" Fill="{x:Bind Brush}" />
+                        <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Label}" />
+                    </StackPanel>
+                    <TextBlock HorizontalAlignment="Right">
+                        <Run FontWeight="SemiBold" Text="{x:Bind ValueText}" />
+                        <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind GoalText}" />
+                    </TextBlock>
+                </Grid>
+                <ProgressBar
+                    Height="6"
+                    CornerRadius="3"
+                    Foreground="{x:Bind Brush}"
+                    Maximum="100"
+                    Value="{x:Bind Percent}" />
+                <TextBlock Style="{StaticResource CaptionMutedStyle}" Text="{x:Bind Hint}" />
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate x:Key="MiniStatTemplate" x:DataType="local:MiniStatVm">
+            <StackPanel MinWidth="96" Spacing="2" ToolTipService.ToolTip="{x:Bind Hint}">
+                <TextBlock Style="{StaticResource CaptionMutedStyle}" Text="{x:Bind Label}" />
+                <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Value}" />
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate x:Key="DayTemplate" x:DataType="local:DayVm">
+            <Button
+                Padding="0,10,0,8"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                Background="{x:Bind Background}"
+                BorderThickness="0"
+                AutomationProperties.Name="{x:Bind Tooltip}"
+                Click="Day_Click"
+                CornerRadius="8"
+                Tag="{x:Bind Date}"
+                ToolTipService.ToolTip="{x:Bind Tooltip}">
+                <StackPanel HorizontalAlignment="Center" Spacing="4">
+                    <Grid Height="56" Width="10" HorizontalAlignment="Center">
+                        <Border Background="{ThemeResource RingTrackBrush}" CornerRadius="5" />
+                        <Border
+                            Height="{x:Bind BarHeight}"
+                            VerticalAlignment="Bottom"
+                            Background="{x:Bind BarBrush}"
+                            CornerRadius="5" />
+                    </Grid>
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        Style="{StaticResource CaptionMutedStyle}"
+                        Text="{x:Bind Letter}" />
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        FontWeight="{x:Bind Weight.Value}"
+                        Text="{x:Bind Number}" />
+                </StackPanel>
+            </Button>
+        </DataTemplate>
+
+        <DataTemplate x:Key="EntryTemplate" x:DataType="local:EntryVm">
+            <Grid Padding="4,10" ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Spacing="2">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock
+                            Style="{StaticResource BodyStrongTextBlockStyle}"
+                            Text="{x:Bind Name}"
+                            TextTrimming="CharacterEllipsis" />
+                        <Border
+                            VerticalAlignment="Center"
+                            Style="{StaticResource PillStyle}"
+                            ToolTipService.ToolTip="Some values for this entry are estimated or unknown"
+                            Visibility="{x:Bind EstimatedVisibility}">
+                            <TextBlock FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="≈ estimated" />
+                        </Border>
+                    </StackPanel>
+                    <TextBlock
+                        Style="{StaticResource CaptionMutedStyle}"
+                        Text="{x:Bind Detail}"
+                        TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock
+                        HorizontalAlignment="Right"
+                        Style="{StaticResource BodyStrongTextBlockStyle}"
+                        Text="{x:Bind Kcal}" />
+                    <TextBlock
+                        HorizontalAlignment="Right"
+                        Style="{StaticResource CaptionMutedStyle}"
+                        Text="{x:Bind Macros}" />
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate x:Key="MealTemplate" x:DataType="local:MealVm">
+            <Border Margin="0,0,0,12" Padding="20,16,20,12" Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <Grid ColumnSpacing="14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Background="{ThemeResource BrandSoftBrush}"
+                            CornerRadius="20">
+                            <FontIcon
+                                FontSize="18"
+                                Foreground="{ThemeResource BrandBrush}"
+                                Glyph="{x:Bind Glyph}" />
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind Label}" />
+                            <TextBlock Style="{StaticResource CaptionMutedStyle}" Text="{x:Bind Summary}" />
+                        </StackPanel>
+                        <TextBlock
+                            Grid.Column="2"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource SubtitleTextBlockStyle}"
+                            Text="{x:Bind Kcal}" />
+                        <Button
+                            Grid.Column="3"
+                            Width="36"
+                            Height="36"
+                            Padding="0"
+                            AutomationProperties.Name="Add to this meal"
+                            Click="AddToMeal_Click"
+                            Style="{StaticResource SubtleButtonStyle}"
+                            Tag="{x:Bind Key}"
+                            ToolTipService.ToolTip="Add food to this meal">
+                            <FontIcon FontSize="14" Glyph="&#xE710;" />
+                        </Button>
+                    </Grid>
+
+                    <ListView
+                        Margin="-12,8,-12,0"
+                        IsItemClickEnabled="True"
+                        ItemClick="Entry_ItemClick"
+                        ItemTemplate="{StaticResource EntryTemplate}"
+                        ItemsSource="{x:Bind Entries}"
+                        ScrollViewer.VerticalScrollMode="Disabled"
+                        SelectionMode="None"
+                        Visibility="{x:Bind ListVisibility}">
+                        <ListView.ItemContainerStyle>
+                            <Style BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                <Setter Property="ContextFlyout">
+                                    <Setter.Value>
+                                        <MenuFlyout Opening="EntryMenu_Opening">
+                                            <MenuFlyoutItem Click="EntryEdit_Click" Text="Edit">
+                                                <MenuFlyoutItem.Icon>
+                                                    <FontIcon Glyph="&#xE70F;" />
+                                                </MenuFlyoutItem.Icon>
+                                            </MenuFlyoutItem>
+                                            <MenuFlyoutItem Click="EntryDuplicate_Click" Text="Log again today">
+                                                <MenuFlyoutItem.Icon>
+                                                    <FontIcon Glyph="&#xE8C8;" />
+                                                </MenuFlyoutItem.Icon>
+                                            </MenuFlyoutItem>
+                                            <MenuFlyoutSeparator />
+                                            <MenuFlyoutItem Click="EntryDelete_Click" Text="Delete">
+                                                <MenuFlyoutItem.Icon>
+                                                    <FontIcon Glyph="&#xE74D;" />
+                                                </MenuFlyoutItem.Icon>
+                                                <MenuFlyoutItem.KeyboardAccelerators>
+                                                    <KeyboardAccelerator Key="Delete" IsEnabled="False" />
+                                                </MenuFlyoutItem.KeyboardAccelerators>
+                                            </MenuFlyoutItem>
+                                        </MenuFlyout>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ListView.ItemContainerStyle>
+                    </ListView>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate x:Key="FrequentTemplate" x:DataType="local:FrequentVm">
+            <Button
+                MinWidth="160"
+                Padding="14,10"
+                HorizontalContentAlignment="Left"
+                AutomationProperties.Name="{x:Bind Name}"
+                Click="Frequent_Click"
+                Tag="{x:Bind Food.FoodId}">
+                <StackPanel Spacing="2">
+                    <TextBlock
+                        MaxWidth="220"
+                        Style="{StaticResource BodyStrongTextBlockStyle}"
+                        Text="{x:Bind Name}"
+                        TextTrimming="CharacterEllipsis" />
+                    <TextBlock Style="{StaticResource CaptionMutedStyle}" Text="{x:Bind Detail}" />
+                </StackPanel>
+            </Button>
+        </DataTemplate>
+    </Page.Resources>
+
+    <Grid>
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup>
+                <VisualState x:Name="Wide">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="1000" />
+                    </VisualState.StateTriggers>
+                </VisualState>
+                <VisualState x:Name="Narrow">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="0" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="MacroCard.(Grid.Column)" Value="0" />
+                        <Setter Target="MacroCard.(Grid.Row)" Value="1" />
+                        <Setter Target="MacroCard.Margin" Value="0,16,0,0" />
+                        <Setter Target="MacroCard.(Grid.ColumnSpan)" Value="2" />
+                        <Setter Target="CalorieCard.(Grid.ColumnSpan)" Value="2" />
+                        <Setter Target="ContentPanel.Padding" Value="20,12,20,40" />
+                        <Setter Target="HeaderActions.(Grid.Row)" Value="1" />
+                        <Setter Target="HeaderActions.(Grid.Column)" Value="0" />
+                        <Setter Target="HeaderActions.HorizontalAlignment" Value="Left" />
+                        <Setter Target="HeaderActions.Margin" Value="0,12,0,0" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
+        <ScrollViewer x:Name="Scroller">
+            <Grid>
+            <StackPanel
+                x:Name="ContentPanel"
+                MaxWidth="1160"
+                Padding="40,16,40,48">
+
+                <!-- Header -->
+                <Grid x:Name="HeaderGrid">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="DayTitle" Style="{StaticResource TitleLargeTextBlockStyle}" Text="Today" />
+                        <TextBlock x:Name="DaySubtitle" Margin="2,2,0,0" Style="{StaticResource MutedTextStyle}" />
+                    </StackPanel>
+                    <StackPanel
+                        x:Name="HeaderActions"
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal"
+                        Spacing="8">
+                        <Button
+                            Width="36"
+                            Height="34"
+                            Padding="0"
+                            AutomationProperties.Name="Previous day"
+                            Click="Prev_Click"
+                            ToolTipService.ToolTip="Previous day (Ctrl+Left)">
+                            <FontIcon FontSize="12" Glyph="&#xE76B;" />
+                        </Button>
+                        <CalendarDatePicker
+                            x:Name="DatePicker"
+                            MinWidth="140"
+                            DateChanged="DatePicker_DateChanged"
+                            IsTodayHighlighted="True" />
+                        <Button
+                            Width="36"
+                            Height="34"
+                            Padding="0"
+                            AutomationProperties.Name="Next day"
+                            Click="Next_Click"
+                            ToolTipService.ToolTip="Next day (Ctrl+Right)">
+                            <FontIcon FontSize="12" Glyph="&#xE76C;" />
+                        </Button>
+                        <Button
+                            x:Name="TodayButton"
+                            Click="Today_Click"
+                            Content="Today"
+                            ToolTipService.ToolTip="Jump to today (Ctrl+T)" />
+                        <AppBarSeparator Height="34" Padding="0" />
+                        <Button
+                            AutomationProperties.Name="Quick add"
+                            Click="QuickAdd_Click"
+                            ToolTipService.ToolTip="Log calories and macros without a food (Ctrl+Shift+N)">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon FontSize="14" Glyph="&#xE945;" />
+                                <TextBlock Text="Quick add" />
+                            </StackPanel>
+                        </Button>
+                        <Button
+                            AutomationProperties.Name="Log food"
+                            Click="AddFood_Click"
+                            Style="{StaticResource AccentButtonStyle}"
+                            ToolTipService.ToolTip="Search and log a food (Ctrl+N)">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon FontSize="14" Glyph="&#xE710;" />
+                                <TextBlock Text="Log food" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+
+                <ProgressBar
+                    x:Name="LoadingBar"
+                    Margin="0,16,0,0"
+                    IsIndeterminate="True"
+                    Visibility="Collapsed" />
+
+                <InfoBar
+                    x:Name="LoadError"
+                    Margin="0,16,0,0"
+                    IsOpen="False"
+                    Severity="Error"
+                    Title="Couldn't load this day">
+                    <InfoBar.ActionButton>
+                        <Button Click="Retry_Click" Content="Try again" />
+                    </InfoBar.ActionButton>
+                </InfoBar>
+
+                <!-- Summary -->
+                <Grid x:Name="SummaryGrid" Margin="0,24,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="5*" />
+                        <ColumnDefinition Width="6*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Calories card -->
+                    <Border x:Name="CalorieCard" Padding="24" Style="{StaticResource CardStyle}">
+                        <Grid ColumnSpacing="28">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <controls:RingGauge
+                                x:Name="CalorieRing"
+                                Width="188"
+                                Height="188"
+                                ArcBrush="{ThemeResource BrandBrush}"
+                                OverflowBrush="{ThemeResource OverBrush}"
+                                Thickness="16"
+                                TrackBrush="{ThemeResource RingTrackBrush}">
+                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <TextBlock
+                                        x:Name="KcalEaten"
+                                        HorizontalAlignment="Center"
+                                        Style="{StaticResource TitleLargeTextBlockStyle}"
+                                        Text="0" />
+                                    <TextBlock
+                                        x:Name="KcalOf"
+                                        HorizontalAlignment="Center"
+                                        Style="{StaticResource CaptionMutedStyle}"
+                                        Text="kcal eaten" />
+                                </StackPanel>
+                            </controls:RingGauge>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="18">
+                                <StackPanel Spacing="2">
+                                    <TextBlock x:Name="RemainingLabel" Style="{StaticResource CaptionMutedStyle}" Text="Remaining" />
+                                    <TextBlock x:Name="RemainingValue" Style="{StaticResource TitleTextBlockStyle}" Text="—" />
+                                </StackPanel>
+                                <StackPanel Spacing="2">
+                                    <TextBlock Style="{StaticResource CaptionMutedStyle}" Text="Daily goal" />
+                                    <TextBlock x:Name="GoalValue" Style="{StaticResource BodyStrongTextBlockStyle}" Text="—" />
+                                </StackPanel>
+                                <StackPanel Spacing="2" ToolTipService.ToolTip="Energy calculated from protein, carbs, fat and alcohol (Atwater 4/4/9/7)">
+                                    <TextBlock Style="{StaticResource CaptionMutedStyle}" Text="From macros" />
+                                    <TextBlock x:Name="MacroKcalValue" Style="{StaticResource BodyStrongTextBlockStyle}" Text="—" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Macros card -->
+                    <Border
+                        x:Name="MacroCard"
+                        Grid.Column="1"
+                        Margin="16,0,0,0"
+                        Padding="24"
+                        Style="{StaticResource CardStyle}">
+                        <StackPanel Spacing="16">
+                            <ItemsControl x:Name="MacroList" ItemTemplate="{StaticResource MacroTemplate}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Spacing="14" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                            </ItemsControl>
+                            <Rectangle Height="1" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
+                            <ItemsControl x:Name="MiniStats" ItemTemplate="{StaticResource MiniStatTemplate}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal" Spacing="24" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <InfoBar
+                    x:Name="IncompleteBar"
+                    Margin="0,16,0,0"
+                    IsClosable="True"
+                    IsOpen="False"
+                    Severity="Informational"
+                    Title="Some totals are incomplete" />
+
+                <!-- Week strip -->
+                <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="This week" />
+                <Border Padding="12" Style="{StaticResource CardStyle}">
+                    <ItemsControl x:Name="WeekStrip" ItemTemplate="{StaticResource DayTemplate}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <controls:UniformRow />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                </Border>
+
+                <!-- Meals -->
+                <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="Meals" />
+                <ItemsControl x:Name="MealList" ItemTemplate="{StaticResource MealTemplate}" />
+
+                <!-- Frequent foods -->
+                <StackPanel x:Name="FrequentSection">
+                    <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="Log again" />
+                    <ItemsControl x:Name="FrequentList" ItemTemplate="{StaticResource FrequentTemplate}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <controls:WrapRow Spacing="8" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+        </ScrollViewer>
+
+        <!-- Transient confirmation / undo -->
+        <InfoBar
+            x:Name="ToastBar"
+            MaxWidth="560"
+            Margin="24"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Bottom"
+            Background="{ThemeResource SolidBackgroundFillColorTertiaryBrush}"
+            IsOpen="False"
+            Severity="Success">
+            <InfoBar.ActionButton>
+                <Button x:Name="UndoButton" Click="Undo_Click" Content="Undo" />
+            </InfoBar.ActionButton>
+        </InfoBar>
+    </Grid>
+</Page>

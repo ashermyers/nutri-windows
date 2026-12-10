@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="nutri.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent">
+
+    <Page.Resources>
+        <Style x:Key="RowIconStyle" TargetType="FontIcon">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="Margin" Value="4,0,16,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </Page.Resources>
+
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" HorizontalScrollMode="Disabled">
+        <Grid>
+        <StackPanel MaxWidth="860" Padding="40,16,40,48" Spacing="4">
+            <TextBlock Margin="0,0,0,8" Style="{StaticResource TitleLargeTextBlockStyle}" Text="Settings" />
+
+            <!-- Account -->
+            <Border Padding="20" Style="{StaticResource CardStyle}">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <PersonPicture x:Name="Avatar" Width="64" Height="64" />
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                        <TextBlock x:Name="UserName" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <TextBlock x:Name="UserEmail" Style="{StaticResource MutedTextStyle}" />
+                        <HyperlinkButton
+                            x:Name="ServerLink"
+                            Margin="-12,0,0,0"
+                            Padding="12,2" />
+                    </StackPanel>
+                    <Button
+                        Grid.Column="2"
+                        VerticalAlignment="Center"
+                        AutomationProperties.Name="Sign out"
+                        Click="SignOut_Click">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon FontSize="14" Glyph="&#xF3B1;" />
+                            <TextBlock Text="Sign out" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="Appearance" />
+            <Border Style="{StaticResource RowCardStyle}">
+                <Grid ColumnSpacing="16"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal">
+                        <FontIcon Glyph="&#xE790;" Style="{StaticResource RowIconStyle}" />
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="App theme" />
+                            <TextBlock Style="{StaticResource CaptionMutedStyle}" Text="Choose light, dark, or follow Windows" />
+                        </StackPanel>
+                    </StackPanel>
+                    <ComboBox
+                        x:Name="ThemeBox"
+                        MinWidth="160"
+                        Grid.Column="1" HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        SelectionChanged="ThemeBox_SelectionChanged">
+                        <x:String>Use system setting</x:String>
+                        <x:String>Light</x:String>
+                        <x:String>Dark</x:String>
+                    </ComboBox>
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource RowCardStyle}">
+                <Grid ColumnSpacing="16"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal">
+                        <FontIcon Glyph="&#xE771;" Style="{StaticResource RowIconStyle}" />
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Window material" />
+                            <TextBlock Style="{StaticResource CaptionMutedStyle}" Text="Mica tints the window with your desktop wallpaper" />
+                        </StackPanel>
+                    </StackPanel>
+                    <ComboBox
+                        x:Name="BackdropBox"
+                        MinWidth="160"
+                        Grid.Column="1" HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        SelectionChanged="BackdropBox_SelectionChanged">
+                        <x:String>Mica</x:String>
+                        <x:String>Mica Alt</x:String>
+                        <x:String>Acrylic</x:String>
+                    </ComboBox>
+                </Grid>
+            </Border>
+
+            <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="Units &amp; region" />
+            <Border Style="{StaticResource RowCardStyle}">
+                <Grid ColumnSpacing="16"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal">
+                        <FontIcon Glyph="&#xE7B8;" Style="{StaticResource RowIconStyle}" />
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Weight" />
+                            <TextBlock Style="{StaticResource CaptionMutedStyle}" Text="Preferred unit for portions (synced to your account)" />
+                        </StackPanel>
+                    </StackPanel>
+                    <ComboBox
+                        x:Name="WeightBox"
+                        MinWidth="160"
+                        Grid.Column="1" HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        SelectionChanged="Units_SelectionChanged">
+                        <x:String>Grams (g)</x:String>
+                        <x:String>Ounces (oz)</x:String>
+                    </ComboBox>
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource RowCardStyle}">
+                <Grid ColumnSpacing="16"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal">
+                        <FontIcon Glyph="&#xEC32;" Style="{StaticResource RowIconStyle}" />
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Volume" />
+                            <TextBlock Style="{StaticResource CaptionMutedStyle}" Text="Preferred unit for drinks and liquids" />
+                        </StackPanel>
+                    </StackPanel>
+                    <ComboBox
+                        x:Name="VolumeBox"
+                        MinWidth="160"
+                        Grid.Column="1" HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        SelectionChanged="Units_SelectionChanged">
+                        <x:String>Milliliters (ml)</x:String>
+                        <x:String>US cups &amp; fl oz</x:String>
+                    </ComboBox>
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource RowCardStyle}">
+                <Grid ColumnSpacing="16"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal">
+                        <FontIcon Glyph="&#xE909;" Style="{StaticResource RowIconStyle}" />
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Time zone" />
+                            <TextBlock x:Name="TimeZoneHint" Style="{StaticResource CaptionMutedStyle}" Text="Decides which day entries belong to" />
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel
+                        Grid.Column="1" HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal"
+                        Spacing="12">
+                        <TextBlock x:Name="TimeZoneText" VerticalAlignment="Center" Style="{StaticResource MutedTextStyle}" />
+                        <Button x:Name="UseLocalTz" Click="UseLocalTz_Click" Content="Use this PC's time zone" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <InfoBar x:Name="StatusBar" Margin="0,8,0,0" IsOpen="False" />
+
+            <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="About" />
+            <Border Style="{StaticResource RowCardStyle}">
+                <Grid ColumnSpacing="16"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Width="28" Height="28" Margin="0,0,14,0" Source="ms-appx:///Assets/nutri-logo.png" />
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="nutri for Windows" />
+                            <TextBlock x:Name="VersionText" Style="{StaticResource CaptionMutedStyle}" />
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock
+                        Grid.Column="1" HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource CaptionMutedStyle}"
+                        Text="Ctrl+K search · Ctrl+N log food · Ctrl+←/→ change day"
+                        TextWrapping="Wrap" MaxWidth="300" TextAlignment="Right" />
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource RowCardStyle}">
+                <Grid ColumnSpacing="16"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal">
+                        <FontIcon Margin="4,0,18,0" FontSize="18" Glyph="&#xE895;" />
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Updates" />
+                            <TextBlock x:Name="UpdateStatus" Style="{StaticResource CaptionMutedStyle}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Orientation="Horizontal" Spacing="8">
+                        <HyperlinkButton x:Name="ReleaseNotesLink" Content="Release notes" />
+                        <Button x:Name="UpdateButton" MinWidth="150" Click="UpdateButton_Click" Content="Check for updates" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </StackPanel>
+    </Grid>
+    </ScrollViewer>
+</Page>

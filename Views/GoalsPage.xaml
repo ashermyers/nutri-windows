@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="nutri.Views.GoalsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent">
+
+    <Grid>
+        <ScrollViewer>
+            <Grid>
+            <StackPanel MaxWidth="860" Padding="40,16,40,96">
+                <TextBlock Style="{StaticResource TitleLargeTextBlockStyle}" Text="Goals" />
+                <TextBlock
+                    Margin="2,2,0,0"
+                    Style="{StaticResource MutedTextStyle}"
+                    Text="Daily targets used on your dashboard and in trends. Changes apply from today — past days keep the goals they had."
+                    TextWrapping="Wrap" />
+
+                <ProgressBar
+                    x:Name="LoadingBar"
+                    Margin="0,16,0,0"
+                    IsIndeterminate="True"
+                    Visibility="Collapsed" />
+
+                <InfoBar
+                    x:Name="DefaultsBar"
+                    Margin="0,16,0,0"
+                    IsClosable="False"
+                    IsOpen="False"
+                    Message="You haven't set goals yet, so FDA Daily Values for a 2,000 kcal diet are shown. Adjust them and save to make them yours."
+                    Severity="Informational"
+                    Title="Using recommended defaults" />
+
+                <InfoBar
+                    x:Name="StatusBar"
+                    Margin="0,16,0,0"
+                    IsOpen="False" />
+
+                <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="Energy &amp; macros" />
+                <StackPanel x:Name="MacroRows" Spacing="4" />
+
+                <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="Other nutrients" />
+                <StackPanel x:Name="OtherRows" Spacing="4" />
+            </StackPanel>
+        </Grid>
+        </ScrollViewer>
+
+        <!-- Sticky command bar -->
+        <Border
+            Padding="16,12"
+            VerticalAlignment="Bottom"
+            Background="{ThemeResource SolidBackgroundFillColorBaseAltBrush}"
+            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+            BorderThickness="0,1,0,0">
+            <Grid MaxWidth="780">
+                <StackPanel
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal"
+                    Spacing="8">
+                    <Button
+                        x:Name="RevertButton"
+                        Click="Revert_Click"
+                        Content="Discard changes"
+                        IsEnabled="False" />
+                    <Button
+                        x:Name="SaveButton"
+                        Click="Save_Click"
+                        Content="Save goals"
+                        IsEnabled="False"
+                        Style="{StaticResource AccentButtonStyle}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>
