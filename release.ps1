@@ -38,7 +38,9 @@ Write-Host "nutri $version ($rid)" -ForegroundColor Cyan
 if (Test-Path $appDir) { Remove-Item $appDir -Recurse -Force }
 dotnet publish nutri.csproj -c Release -p:Platform=x64 -r $rid -o $appDir -nologo
 if ($LASTEXITCODE) { throw 'dotnet publish failed.' }
-if (-not (Test-Path (Join-Path $appDir 'nutri.pri'))) { throw 'nutri.pri missing from publish output.' }
+foreach ($required in 'nutri.pri', 'Assets\AppIcon.ico', 'Assets\nutri-logo.png') {
+    if (-not (Test-Path (Join-Path $appDir $required))) { throw "$required missing from publish output." }
+}
 
 # 2. Previous release, for delta updates (fine to skip on the first release).
 #    Start clean so a leftover local pack of this version can't block packing.
