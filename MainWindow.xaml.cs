@@ -42,6 +42,7 @@ public sealed partial class MainWindow : Window
     // ---- Updates -----------------------------------------------------------
 
     private bool _updateBarDismissed;
+    private Microsoft.UI.Dispatching.DispatcherQueueTimer? _updateTimer; // kept alive for the window's lifetime
 
     private void StartUpdateChecks()
     {
@@ -50,14 +51,16 @@ public sealed partial class MainWindow : Window
         UpdateBar.Closed += (_, _) => _updateBarDismissed = true;
 
         // First check shortly after launch, then every few hours while the app stays open.
-        var timer = DispatcherQueue.CreateTimer();
-        timer.Interval = TimeSpan.FromSeconds(5);
-        timer.Tick += (t, _) =>
-        {
-            t.Interval = TimeSpan.FromHours(4);
-            _ = Updater.CheckAndDownloadAsync();
-        };
-        timer.Start();
+        var first = DispatcherQueue.CreateTimer();
+        first.IsRepeating = false;
+        first.Interval = TimeSpan.FromSeconds(5);
+        first.Tick += (_, _) => _ = Updater.CheckAndDownloadAsync();
+        first.Start();
+
+        _updateTimer = DispatcherQueue.CreateTimer();
+        _updateTimer.Interval = TimeSpan.FromHours(4);
+        _updateTimer.Tick += (_, _) => _ = Updater.CheckAndDownloadAsync();
+        _updateTimer.Start();
     }
 
     private void ShowUpdateState()
