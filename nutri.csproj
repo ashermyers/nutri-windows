@@ -9,7 +9,7 @@
     <Company>nutri</Company>
     <Description>Private nutrition tracking for nutri.run</Description>
     <!-- Bump for each release; the installer/updater version comes from here. -->
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
     <Platforms>x64;ARM64</Platforms>
